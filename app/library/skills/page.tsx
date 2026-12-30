@@ -12,22 +12,19 @@ export default function SkillsPage() {
       {/* 배경 */}
       <div
         className="absolute inset-0 opacity-[0.05] pointer-events-none mix-blend-multiply"
-        style={{
-          backgroundImage:
-            'url("https://www.transparenttextures.com/patterns/stardust.png")',
-          filter: "invert(1)",
-        }}
       />
       <div className="absolute top-0 right-0 w-[60%] h-[40%] bg-orange-400/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="relative z-10 mx-auto px-8 py-16" style={{ maxWidth: "1280px" }}>
         {/* 브레드크럼 */}
-        <div className="flex items-center gap-3 text-[10px] font-bold mb-12 uppercase tracking-[0.2em] text-[#666] animate-slide-up">
+        <div className="flex items-center gap-3 text-xs font-bold mb-12 uppercase tracking-[0.2em] text-[#666] animate-slide-up">
           <Link href="/" className="hover:text-[#ea580c] transition-colors">
             Home
           </Link>
           <span className="opacity-30">/</span>
-          <span className="text-[#111]">자료실</span>
+          <Link href="/library" className="hover:text-[#ea580c] transition-colors">
+            자료실
+          </Link>
           <span className="opacity-30">/</span>
           <span className="text-[#111]">Skills</span>
         </div>
@@ -54,7 +51,7 @@ export default function SkillsPage() {
               </h1>
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-orange-400 shadow-[0_0_8px_rgba(255,107,53,0.5)] animate-pulse" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-orange-600">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-orange-600">
                   Archive
                 </span>
               </div>
@@ -70,7 +67,7 @@ export default function SkillsPage() {
         {/* 섹션 헤더 */}
         <div className="flex items-center gap-6 mb-10 animate-slide-up delay-100">
           <div className="flex flex-col">
-            <span className="text-[10px] font-mono font-bold text-orange-400 tracking-[0.2em] mb-1">
+            <span className="text-xs font-mono font-bold text-orange-400 tracking-[0.2em] mb-1">
               Collection
             </span>
             <h2
@@ -119,7 +116,7 @@ export default function SkillsPage() {
                       {skill.title}
                     </h3>
                     <span
-                      className="text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider"
+                      className="text-xs font-black px-2 py-0.5 rounded-full uppercase tracking-wider"
                       style={{
                         background: `${skill.color}15`,
                         color: skill.color,
@@ -136,12 +133,12 @@ export default function SkillsPage() {
                     {skill.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-bold px-2 py-0.5 rounded bg-black/5 text-[#666] border border-black/5"
+                        className="text-xs font-bold px-2 py-0.5 rounded bg-black/5 text-[#666] border border-black/5"
                       >
                         {tag}
                       </span>
                     ))}
-                    <span className="ml-auto text-[10px] font-mono text-[#aaa]">
+                    <span className="ml-auto text-xs font-mono text-[#767676]">
                       {skill.addedAt}
                     </span>
                   </div>

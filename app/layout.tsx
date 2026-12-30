@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_KR, Space_Mono, Syne } from "next/font/google";
 import "./globals.css";
 import SideNav from "@/components/layout/SideNav";
+import MobileQuickNav from "@/components/layout/MobileQuickNav";
 
 const notoSansKR = Noto_Sans_KR({
   subsets: ["latin"],
@@ -24,9 +25,45 @@ const spaceMono = Space_Mono({
   display: "swap",
 });
 
+const siteUrl = "https://elevo-platform.vercel.app";
+const title = "애즈몽 ELEVO · 초보자가 포기하지 않는 AI 수업";
+const description =
+  "강사와 선생님이 바로 복사해 쓰는 AI 자료실, 대표강의와 강의 문의를 한곳에서 확인하세요.";
+
 export const metadata: Metadata = {
-  title: "ELEVO 교육 플랫폼",
-  description: "AI·코딩 입문자를 위한 바이브코딩, 생성형AI, NotebookLM, GWS 커리큘럼",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: title,
+    template: "%s",
+  },
+  description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    url: siteUrl,
+    siteName: "애즈몽 ELEVO",
+    title,
+    description,
+    images: [
+      {
+        url: "/images/hero.png",
+        alt: "애즈몽 ELEVO AI 수업",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/images/hero.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -38,9 +75,8 @@ export default function RootLayout({
     <html lang="ko" className={`${notoSansKR.variable} ${syne.variable} ${spaceMono.variable}`}>
       <body className="min-h-screen flex">
         <SideNav />
-        <main className="flex-1 min-h-screen">
-          {children}
-        </main>
+        <main className="min-h-screen flex-1 pb-24 lg:pb-0">{children}</main>
+        <MobileQuickNav />
       </body>
     </html>
   );

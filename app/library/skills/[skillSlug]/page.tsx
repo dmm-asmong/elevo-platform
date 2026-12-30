@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { skills } from "@/content/skills.config";
@@ -5,6 +6,22 @@ import { getSkillContent } from "@/lib/skills";
 import DocViewer from "@/components/viewer/DocViewer";
 interface Props {
   params: Promise<{ skillSlug: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { skillSlug } = await params;
+  const skill = skills.find((s) => s.slug === skillSlug);
+  if (!skill) return {};
+  return {
+    title: `${skill.title} · ELEVO 자료실`,
+    description: skill.description,
+    alternates: { canonical: `/library/skills/${skill.slug}` },
+    openGraph: {
+      title: `${skill.title} · ELEVO 자료실`,
+      description: skill.description,
+      url: `/library/skills/${skill.slug}`,
+    },
+  };
 }
 
 export default async function SkillDetailPage({ params }: Props) {
@@ -21,11 +38,6 @@ export default async function SkillDetailPage({ params }: Props) {
       {/* 배경 */}
       <div
         className="absolute inset-0 opacity-[0.05] pointer-events-none mix-blend-multiply"
-        style={{
-          backgroundImage:
-            'url("https://www.transparenttextures.com/patterns/stardust.png")',
-          filter: "invert(1)",
-        }}
       />
       <div
         className="absolute top-0 right-0 w-[60%] h-[40%] blur-[120px] rounded-full pointer-events-none"
@@ -34,7 +46,7 @@ export default async function SkillDetailPage({ params }: Props) {
 
       <div className="relative z-10 mx-auto px-8 py-16" style={{ maxWidth: "1280px" }}>
         {/* 브레드크럼 */}
-        <div className="flex items-center gap-3 text-[10px] font-bold mb-12 uppercase tracking-[0.2em] text-[#666] animate-slide-up">
+        <div className="flex items-center gap-3 text-xs font-bold mb-12 uppercase tracking-[0.2em] text-[#666] animate-slide-up">
           <Link href="/" className="hover:text-[#ea580c] transition-colors">
             Home
           </Link>
@@ -78,7 +90,7 @@ export default async function SkillDetailPage({ params }: Props) {
                   }}
                 />
                 <span
-                  className="text-[11px] font-bold uppercase tracking-[0.2em]"
+                  className="text-xs font-bold uppercase tracking-[0.2em]"
                   style={{ color: `${skill.color}cc` }}
                 >
                   Skill Analysis
@@ -90,18 +102,18 @@ export default async function SkillDetailPage({ params }: Props) {
           {/* 메타 정보 카드 */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#ffffff] border border-[#eaeaea]">
-              <span className="text-[9px] font-black uppercase tracking-wider text-[#888]">
+              <span className="text-xs font-black uppercase tracking-wider text-[#6b7280]">
                 Author
               </span>
-              <span className="text-[11px] font-bold text-[#444] ml-auto">
+              <span className="text-xs font-bold text-[#444] ml-auto">
                 {skill.author}
               </span>
             </div>
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#ffffff] border border-[#eaeaea]">
-              <span className="text-[9px] font-black uppercase tracking-wider text-[#888]">
+              <span className="text-xs font-black uppercase tracking-wider text-[#6b7280]">
                 Added
               </span>
-              <span className="text-[11px] font-mono font-bold text-[#444] ml-auto">
+              <span className="text-xs font-mono font-bold text-[#444] ml-auto">
                 {skill.addedAt}
               </span>
             </div>
@@ -111,10 +123,10 @@ export default async function SkillDetailPage({ params }: Props) {
               rel="noopener noreferrer"
               className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#ffffff] border border-[#eaeaea] hover:border-[#ccc] hover:shadow-sm transition-all duration-300 group"
             >
-              <span className="text-[9px] font-black uppercase tracking-wider text-[#888]">
+              <span className="text-xs font-black uppercase tracking-wider text-[#6b7280]">
                 Source
               </span>
-              <span className="text-[11px] font-bold text-[#444] ml-auto truncate max-w-[120px] group-hover:text-[#111] transition-colors">
+              <span className="text-xs font-bold text-[#444] ml-auto truncate max-w-[120px] group-hover:text-[#111] transition-colors">
                 GitHub ↗
               </span>
             </a>
@@ -125,7 +137,7 @@ export default async function SkillDetailPage({ params }: Props) {
             {skill.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#f0f0f0] text-[#555] border border-[#eaeaea]"
+                className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#f0f0f0] text-[#555] border border-[#eaeaea]"
               >
                 {tag}
               </span>
@@ -137,7 +149,7 @@ export default async function SkillDetailPage({ params }: Props) {
         <div className="flex items-center gap-6 mb-10 animate-slide-up delay-100">
           <div className="flex flex-col">
             <span
-              className="text-[10px] font-mono font-bold tracking-[0.2em] mb-1"
+              className="text-xs font-mono font-bold tracking-[0.2em] mb-1"
               style={{ color: skill.color }}
             >
               Document

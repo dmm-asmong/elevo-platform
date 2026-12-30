@@ -42,11 +42,6 @@ export default async function SessionPage({ params }: Props) {
       {/* 배경 */}
       <div
         className="print-hide absolute inset-0 opacity-[0.05] pointer-events-none mix-blend-multiply"
-        style={{
-          backgroundImage:
-            'url("https://www.transparenttextures.com/patterns/stardust.png")',
-          filter: "invert(1)",
-        }}
       />
       <div
         className="print-hide absolute top-0 right-0 w-[60%] h-[40%] blur-[120px] rounded-full pointer-events-none"
@@ -55,7 +50,7 @@ export default async function SessionPage({ params }: Props) {
 
       <div className="print-container relative z-10 mx-auto px-4 py-10 sm:px-6 lg:px-8 lg:py-16" style={{ maxWidth: "1280px" }}>
         {/* 브레드크럼 */}
-        <div className="print-hide flex flex-wrap items-center gap-2 sm:gap-3 text-[10px] font-bold mb-10 sm:mb-12 uppercase tracking-[0.2em] text-[#666] animate-slide-up">
+        <div className="print-hide flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-bold mb-10 sm:mb-12 uppercase tracking-[0.2em] text-[#666] animate-slide-up">
           <Link href="/" className="hover:text-[#ea580c] transition-colors">
             Home
           </Link>
@@ -85,7 +80,7 @@ export default async function SessionPage({ params }: Props) {
                 {course.icon}
               </div>
               <div className="flex flex-col min-w-0">
-                <div className="font-mono text-[11px] mb-2" style={{ color: "#888" }}>
+                <div className="font-mono text-xs mb-2" style={{ color: "#888" }}>
                   SESSION {String(session.sessionNumber).padStart(2, "0")} / {String(sessions.length).padStart(2, "0")}
                 </div>
                 <h1
@@ -103,7 +98,7 @@ export default async function SessionPage({ params }: Props) {
                     }}
                   />
                   <span
-                    className="text-[11px] font-bold uppercase tracking-[0.2em]"
+                    className="text-xs font-bold uppercase tracking-[0.2em]"
                     style={{ color: `${course.color}cc` }}
                   >
                     {course.title}
@@ -130,27 +125,27 @@ export default async function SessionPage({ params }: Props) {
           {/* 메타 정보 카드 */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#ffffff] border border-[#eaeaea]">
-              <span className="text-[9px] font-black uppercase tracking-wider text-[#888]">
+              <span className="text-xs font-black uppercase tracking-wider text-[#6b7280]">
                 현재 회차
               </span>
-              <span className="text-[11px] font-bold text-[#444] ml-auto font-mono">
+              <span className="text-xs font-bold text-[#444] ml-auto font-mono">
                 {String(session.sessionNumber).padStart(2, "0")} / {String(sessions.length).padStart(2, "0")}
               </span>
             </div>
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#ffffff] border border-[#eaeaea]">
-              <span className="text-[9px] font-black uppercase tracking-wider text-[#888]">
+              <span className="text-xs font-black uppercase tracking-wider text-[#6b7280]">
                 Duration
               </span>
-              <span className="text-[11px] font-bold text-[#444] ml-auto">
+              <span className="text-xs font-bold text-[#444] ml-auto">
                 {session.duration}
               </span>
             </div>
             {session.tool && (
               <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#ffffff] border border-[#eaeaea]">
-                <span className="text-[9px] font-black uppercase tracking-wider text-[#888]">
+                <span className="text-xs font-black uppercase tracking-wider text-[#6b7280]">
                   Tool
                 </span>
-                <span className="text-[11px] font-bold text-[#444] ml-auto truncate max-w-[140px] sm:max-w-[120px]">
+                <span className="text-xs font-bold text-[#444] ml-auto truncate max-w-[140px] sm:max-w-[120px]">
                   {session.tool}
                 </span>
               </div>
@@ -162,7 +157,7 @@ export default async function SessionPage({ params }: Props) {
             {course.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#f0f0f0] text-[#555] border border-[#eaeaea]"
+                className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#f0f0f0] text-[#555] border border-[#eaeaea]"
               >
                 {tag}
               </span>
@@ -180,7 +175,7 @@ export default async function SessionPage({ params }: Props) {
         <div className="print-hide flex items-center gap-6 mb-10 animate-slide-up delay-100">
           <div className="flex flex-col">
             <span
-              className="text-[10px] font-mono font-bold tracking-[0.2em] mb-1"
+              className="text-xs font-mono font-bold tracking-[0.2em] mb-1"
               style={{ color: course.color }}
             >
               Document
@@ -222,7 +217,7 @@ export default async function SessionPage({ params }: Props) {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 18l-6-6 6-6" />
               </svg>
               <div className="min-w-0">
-                <div className="text-[10px] uppercase tracking-widest mb-0.5" style={{ color: "#888" }}>이전</div>
+                <div className="text-xs uppercase tracking-widest mb-0.5" style={{ color: "#888" }}>이전</div>
                 <div className="text-sm font-medium truncate group-hover:text-[#111] transition-colors" style={{ color: "#444" }}>
                   {prevSession.title}
                 </div>
@@ -237,7 +232,7 @@ export default async function SessionPage({ params }: Props) {
               style={{ background: "#ffffff", border: "1px solid #eaeaea", flex: "1", maxWidth: "48%" }}
             >
               <div className="min-w-0">
-                <div className="text-[10px] uppercase tracking-widest mb-0.5" style={{ color: "#888" }}>다음</div>
+                <div className="text-xs uppercase tracking-widest mb-0.5" style={{ color: "#888" }}>다음</div>
                 <div className="text-sm font-medium truncate group-hover:text-[#111] transition-colors" style={{ color: "#444" }}>
                   {nextSession.title}
                 </div>
