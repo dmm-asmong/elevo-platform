@@ -51,7 +51,7 @@ export default function ContentTabs({ tabs }: Props) {
               {tab.label}
               {tab.badge && (
                 <span
-                  className="text-[10px] px-1.5 py-0.5 rounded-full"
+                  className="text-xs px-1.5 py-0.5 rounded-full"
                   style={{
                     background: "rgba(0,0,0,0.05)",
                     color: activeTab === tab.id ? "#111" : "#888",

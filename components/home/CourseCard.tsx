@@ -42,7 +42,7 @@ export default function CourseCard({ course }: { course: Course }) {
           <div className="flex items-center gap-2">
             {isActive && course.sessions > 0 && (
               <span
-                className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border"
+                className="text-xs font-mono font-bold px-2 py-0.5 rounded border"
                 style={{
                   background: "rgba(234,179,8,0.1)",
                   color: "#ca8a04",
@@ -56,7 +56,7 @@ export default function CourseCard({ course }: { course: Course }) {
 
             {!isActive && (
               <span
-                className="text-[10px] font-bold px-2 py-0.5 rounded border"
+                className="text-xs font-bold px-2 py-0.5 rounded border"
                 style={{
                   background: "rgba(0,0,0,0.03)",
                   color: "#888",
@@ -99,7 +99,7 @@ export default function CourseCard({ course }: { course: Course }) {
             {course.tags.slice(0, 2).map((tag) => (
               <span
                 key={tag}
-                className="text-[9px] font-bold uppercase tracking-wider text-[#888]"
+                className="text-xs font-bold uppercase tracking-wider text-[#6b7280]"
               >
                 # {tag}
               </span>
@@ -108,7 +108,7 @@ export default function CourseCard({ course }: { course: Course }) {
 
           {isActive && (
             <div className="flex items-center gap-2 text-[#ca8a04] opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-2 group-hover:translate-x-0">
-              <span className="text-[10px] font-bold tracking-widest">ENTER</span>
+              <span className="text-xs font-bold tracking-widest">ENTER</span>
               <svg
                 width="14"
                 height="14"

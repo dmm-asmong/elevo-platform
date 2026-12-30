@@ -7,7 +7,7 @@ export default function NotFound() {
       <div className="absolute -top-32 right-0 w-96 h-96 rounded-full bg-[#EAB308]/10 blur-[100px] pointer-events-none" />
 
       <main className="relative w-full max-w-2xl text-center animate-slide-up">
-        <p className="mb-4 text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-[#a16207]">
+        <p className="mb-4 text-xs font-mono font-bold uppercase tracking-[0.3em] text-[#a16207]">
           Route not found
         </p>
         <div
@@ -27,13 +27,13 @@ export default function NotFound() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
-            className="rounded-xl bg-[#111] px-6 py-3 text-[10px] font-black uppercase tracking-[0.18em] text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
+            className="rounded-xl bg-[#111] px-6 py-3 text-xs font-black uppercase tracking-[0.18em] text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
           >
             홈으로 돌아가기
           </Link>
           <Link
             href="/library/skills"
-            className="rounded-xl border border-black/10 bg-white/70 px-6 py-3 text-[10px] font-black uppercase tracking-[0.18em] text-[#444] backdrop-blur transition-colors hover:bg-white"
+            className="rounded-xl border border-black/10 bg-white/70 px-6 py-3 text-xs font-black uppercase tracking-[0.18em] text-[#444] backdrop-blur transition-colors hover:bg-white"
           >
             스킬 둘러보기
           </Link>

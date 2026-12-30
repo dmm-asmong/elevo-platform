@@ -39,7 +39,7 @@ export default function CourseProgress({
           <div className="min-w-0 flex-1">
             <div className="mb-2 flex items-end justify-between gap-4">
               <div>
-                <div className="text-[9px] font-black uppercase tracking-[0.22em] text-[#888]">Learning progress</div>
+                <div className="text-xs font-black uppercase tracking-[0.22em] text-[#6b7280]">Learning progress</div>
                 <div className="mt-1 text-sm font-bold text-[#333]" aria-live="polite">
                   {isReady ? `${completedCount} / ${sessions.length}회 완료` : "진도를 불러오는 중"}
                 </div>
@@ -64,7 +64,7 @@ export default function CourseProgress({
           {isReady && resumeSessionId && (
             <Link
               href={`/courses/${courseSlug}/${resumeSessionId}`}
-              className="inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-xl bg-[#111] px-5 py-3 text-[10px] font-black uppercase tracking-[0.16em] text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              className="inline-flex flex-shrink-0 items-center justify-center gap-2 rounded-xl bg-[#111] px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
             >
               {allCompleted ? "복습하기" : progress.lastVisitedSessionId ? "이어보기" : "학습 시작"}
               <span aria-hidden="true">→</span>
@@ -80,7 +80,7 @@ export default function CourseProgress({
 
       <div className="flex items-center gap-6 mb-10 animate-slide-up delay-100">
         <div className="flex flex-col">
-          <span className="text-[10px] font-mono font-bold text-[#ca8a04] tracking-[0.2em] mb-1">List</span>
+          <span className="text-xs font-mono font-bold text-[#ca8a04] tracking-[0.2em] mb-1">List</span>
           <h2 className="text-xl font-bold tracking-tight text-[#111] uppercase italic" style={{ fontFamily: "var(--font-display)" }}>
             Sessions ({sessions.length})
           </h2>
@@ -118,7 +118,7 @@ export default function CourseProgress({
                   <div className="font-bold text-base text-[#333] group-hover:text-[#111] transition-colors duration-300">
                     {session.title}
                   </div>
-                  <div className="text-[11px] font-bold mt-1.5 flex items-center gap-3 text-[#777] uppercase tracking-wider">
+                  <div className="text-xs font-bold mt-1.5 flex items-center gap-3 text-[#777] uppercase tracking-wider">
                     <span>{session.duration}</span>
                     {session.tool && <span>· {session.tool}</span>}
                   </div>
@@ -126,12 +126,12 @@ export default function CourseProgress({
 
                 <div className="flex items-center gap-2 flex-shrink-0 z-10">
                   {completed && (
-                    <span className="hidden sm:inline text-[9px] font-black uppercase tracking-wider" style={{ color: courseColor }}>
+                    <span className="hidden sm:inline text-xs font-black uppercase tracking-wider" style={{ color: courseColor }}>
                       완료
                     </span>
                   )}
                   {session.hasSlideHtml && (
-                    <span className="text-[9px] font-black px-2 py-1 rounded bg-[#EAB308]/10 text-[#ca8a04] border border-[#EAB308]/20 uppercase tracking-tighter">
+                    <span className="text-xs font-black px-2 py-1 rounded bg-[#EAB308]/10 text-[#ca8a04] border border-[#EAB308]/20 uppercase tracking-tighter">
                       Slide
                     </span>
                   )}

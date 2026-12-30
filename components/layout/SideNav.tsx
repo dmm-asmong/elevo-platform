@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { skills } from "@/content/skills.config";
+import { resources } from "@/content/resources.config";
 import { courses } from "@/content/courses.config";
 
 const SIDEBAR_WIDTH = 280;
@@ -15,7 +16,6 @@ export default function SideNav() {
   const [collapsed, setCollapsed] = useState(false);
 
   const activeCourses = courses.filter((c) => c.status === "active");
-  const comingCourses = courses.filter((c) => c.status === "coming-soon");
 
   const sidebarWidth = collapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH;
 
@@ -85,7 +85,7 @@ export default function SideNav() {
                 >
                   ELEVO
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#999]">
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#6b7280]">
                   PLATFORM
                 </span>
               </div>
@@ -98,7 +98,7 @@ export default function SideNav() {
           
           {!collapsed && (
             <div className="px-3 mb-2">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#444]">Main Menu</span>
+              <span className="text-xs font-black uppercase tracking-[0.2em] text-[#444]">Main Menu</span>
             </div>
           )}
 
@@ -116,13 +116,40 @@ export default function SideNav() {
             }
             activeIconClass="bg-yellow/20 text-[#ca8a04]"
           />
+          <NavItem
+            href="/library"
+            label="자료실"
+            isActive={pathname === "/library" || pathname.startsWith("/library/resources")}
+            collapsed={collapsed}
+            onClick={() => setOpen(false)}
+            icon={
+              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 110-15 7.5 7.5 0 010 15z" />
+              </svg>
+            }
+            activeIconClass="bg-yellow/20 text-[#ca8a04]"
+            badge={!collapsed ? String(resources.length + skills.length + activeCourses.length) : undefined}
+          />
+          <NavItem
+            href="/lectures"
+            label="강의 문의·대표강의"
+            isActive={pathname.startsWith("/lectures")}
+            collapsed={collapsed}
+            onClick={() => setOpen(false)}
+            icon={
+              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h8M8 8h8m-8 8h5M21 12a9 9 0 11-4.4-7.6L21 3v9z" />
+              </svg>
+            }
+            activeIconClass="bg-yellow/20 text-[#ca8a04]"
+          />
 
           {/* 활성 과목 */}
           {activeCourses.length > 0 && (
             <div className="pt-8">
               {!collapsed && (
                 <div className="px-3 mb-4 flex items-center gap-2">
-                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#666]">Curriculum</span>
+                  <span className="text-xs font-black uppercase tracking-[0.2em] text-[#666]">Curriculum</span>
                   <div className="flex-grow h-[1px] bg-black/5" />
                 </div>
               )}
@@ -152,40 +179,11 @@ export default function SideNav() {
             </div>
           )}
 
-          {/* 준비 중 */}
-          {comingCourses.length > 0 && (
-            <div className="pt-8">
-              {!collapsed && (
-                <div className="px-3 mb-4">
-                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#666]">Soon</span>
-                </div>
-              )}
-              {collapsed && (
-                <div className="mb-2 flex justify-center">
-                  <div className="w-6 h-[1px] bg-black/10" />
-                </div>
-              )}
-              <div className="space-y-1">
-                {comingCourses.map((course) => (
-                  <div
-                    key={course.slug}
-                    className={`flex items-center rounded-xl text-sm font-medium text-[#999] ${
-                      collapsed ? "justify-center px-0 py-3" : "gap-3 px-4 py-3"
-                    }`}
-                  >
-                    <span className={`text-lg opacity-20 grayscale ${collapsed ? "" : ""}`}>{course.icon}</span>
-                    {!collapsed && <span className="flex-1 truncate tracking-tight">{course.title}</span>}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* 자료실 */}
           <div className="pt-8">
             {!collapsed && (
               <div className="px-3 mb-4 flex items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#666]">Library</span>
+                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#666]">Library</span>
                 <div className="flex-grow h-[1px] bg-black/5" />
               </div>
             )}
@@ -217,7 +215,7 @@ export default function SideNav() {
         <div className={`relative py-6 mt-auto ${collapsed ? "px-3" : "px-6"}`}>
           <div className={`absolute top-0 h-[1px] bg-black/5 ${collapsed ? "left-3 right-3" : "left-6 right-6"}`} />
           {!collapsed && (
-            <div className="flex items-center justify-between text-[10px] font-bold tracking-wider text-[#888] uppercase">
+            <div className="flex items-center justify-between text-xs font-bold tracking-wider text-[#6b7280] uppercase">
               <span>© 2026 ELEVO</span>
               <div className="flex gap-2">
                 <div className="w-1 h-1 rounded-full bg-black/10" />
@@ -306,7 +304,7 @@ function NavItem({ href, label, isActive, collapsed, onClick, icon, emoji, activ
         <>
           <span className="flex-1 truncate tracking-tight">{label}</span>
           {badge && (
-            <span className="text-[10px] font-mono font-bold text-[#888]">{badge}</span>
+            <span className="text-xs font-mono font-bold text-[#6b7280]">{badge}</span>
           )}
           {isActive && (
             <div className="w-1.5 h-1.5 rounded-full bg-[#EAB308] shadow-[0_0_10px_rgba(234,179,8,0.5)] animate-pulse" />

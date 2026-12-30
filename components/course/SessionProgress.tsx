@@ -26,7 +26,7 @@ export default function SessionProgress({
     <div className="mt-6 rounded-2xl border border-black/5 bg-white/80 p-4 shadow-sm backdrop-blur" aria-busy={!isReady}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1">
-          <div className="mb-2 flex items-center justify-between gap-4 text-[10px] font-bold uppercase tracking-wider text-[#777]">
+          <div className="mb-2 flex items-center justify-between gap-4 text-xs font-bold uppercase tracking-wider text-[#777]">
             <span>{isReady ? `${completedCount} / ${sessionIds.length}회 완료` : "진도를 불러오는 중"}</span>
             {isReady && <span className="font-mono">{percentage}%</span>}
           </div>
