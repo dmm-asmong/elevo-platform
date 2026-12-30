@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: "/courses/",
     },
     sitemap: "https://elevo-platform.vercel.app/sitemap.xml",
   };

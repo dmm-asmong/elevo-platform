@@ -7,6 +7,8 @@ export interface Course {
   sessions: number;
   status: "active" | "coming-soon" | "archived";
   tags: string[];
+  // true로 바꾼 과정만 강의 상세 페이지를 일반인에게 공개한다. 기본값은 비공개.
+  publicDetail?: boolean;
 }
 
 export const courses: Course[] = [

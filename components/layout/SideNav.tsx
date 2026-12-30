@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { skills } from "@/content/skills.config";
 import { resources } from "@/content/resources.config";
-import { courses } from "@/content/courses.config";
 
 const SIDEBAR_WIDTH = 280;
 const SIDEBAR_COLLAPSED_WIDTH = 72;
@@ -15,7 +14,6 @@ export default function SideNav() {
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
 
-  const activeCourses = courses.filter((c) => c.status === "active");
 
   const sidebarWidth = collapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH;
 
@@ -128,7 +126,7 @@ export default function SideNav() {
               </svg>
             }
             activeIconClass="bg-yellow/20 text-[#ca8a04]"
-            badge={!collapsed ? String(resources.length + skills.length + activeCourses.length) : undefined}
+            badge={!collapsed ? String(resources.length + skills.length) : undefined}
           />
           <NavItem
             href="/lectures"
@@ -143,41 +141,6 @@ export default function SideNav() {
             }
             activeIconClass="bg-yellow/20 text-[#ca8a04]"
           />
-
-          {/* 활성 과목 */}
-          {activeCourses.length > 0 && (
-            <div className="pt-8">
-              {!collapsed && (
-                <div className="px-3 mb-4 flex items-center gap-2">
-                  <span className="text-xs font-black uppercase tracking-[0.2em] text-[#666]">Curriculum</span>
-                  <div className="flex-grow h-[1px] bg-black/5" />
-                </div>
-              )}
-              {collapsed && (
-                <div className="mb-2 flex justify-center">
-                  <div className="w-6 h-[1px] bg-black/10" />
-                </div>
-              )}
-              
-              <div className="space-y-1">
-                {activeCourses.map((course) => {
-                  const isActive = pathname.startsWith(`/courses/${course.slug}`);
-                  return (
-                    <NavItem
-                      key={course.slug}
-                      href={`/courses/${course.slug}`}
-                      label={course.title}
-                      isActive={isActive}
-                      collapsed={collapsed}
-                      onClick={() => setOpen(false)}
-                      emoji={course.icon}
-                      color={course.color}
-                    />
-                  );
-                })}
-              </div>
-            </div>
-          )}
 
           {/* 자료실 */}
           <div className="pt-8">

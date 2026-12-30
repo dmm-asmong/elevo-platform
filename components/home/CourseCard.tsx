@@ -10,7 +10,7 @@ export default function CourseCard({ course }: { course: Course }) {
       style={{
         background: isActive ? "#ffffff" : "rgba(255, 255, 255, 0.6)",
         border: isActive ? "1px solid rgba(0, 0, 0, 0.06)" : "1px solid rgba(0, 0, 0, 0.03)",
-        cursor: isActive ? "pointer" : "default",
+        cursor: course.publicDetail ? "pointer" : "default",
       }}
     >
       {/* 호버 시 내부 글로우 효과 */}
@@ -50,7 +50,7 @@ export default function CourseCard({ course }: { course: Course }) {
                   letterSpacing: "0.05em",
                 }}
               >
-                {course.sessions} SESSIONS
+                {course.sessions}회차 기준
               </span>
             )}
 
@@ -106,29 +106,15 @@ export default function CourseCard({ course }: { course: Course }) {
             ))}
           </div>
 
-          {isActive && (
-            <div className="flex items-center gap-2 text-[#ca8a04] opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-2 group-hover:translate-x-0">
-              <span className="text-xs font-bold tracking-widest">ENTER</span>
-              <svg
-                width="14"
-                height="14"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.5}
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </div>
-          )}
+          <span className="text-xs font-bold text-[#777]">{course.publicDetail ? "과정 자세히 보기" : "강의 문의 시 안내"}</span>
         </div>
       </div>
     </div>
   );
 
-  if (isActive) {
+  if (course.publicDetail) {
     return (
-      <Link href={`/courses/${course.slug}`} className="block h-full course-card-active" style={{ textDecoration: "none" }}>
+      <Link href={`/courses/${course.slug}`} className="block h-full" style={{ textDecoration: "none" }}>
         {card}
       </Link>
     );

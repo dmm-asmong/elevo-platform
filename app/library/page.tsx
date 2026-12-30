@@ -31,7 +31,7 @@ export default function LibraryPage() {
       .filter((course) => course.status === "active")
       .map((course) => ({
         slug: course.slug,
-        href: `/courses/${course.slug}`,
+        href: course.publicDetail ? `/courses/${course.slug}` : "/lectures",
         title: course.title,
         description: course.description,
         category: "과정",

@@ -1,5 +1,5 @@
-import type { MetadataRoute } from "next";
 import { courses } from "@/content/courses.config";
+import type { MetadataRoute } from "next";
 import { resources } from "@/content/resources.config";
 import { skills } from "@/content/skills.config";
 
@@ -17,18 +17,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     { url: `${siteUrl}/library/skills`, changeFrequency: "monthly", priority: 0.7 },
+    ...courses
+      .filter((course) => course.publicDetail)
+      .map((course) => ({
+        url: `${siteUrl}/courses/${course.slug}`,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     ...skills.map((skill) => ({
       url: `${siteUrl}/library/skills/${skill.slug}`,
       lastModified: skill.addedAt,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...courses
-      .filter((course) => course.status === "active")
-      .map((course) => ({
-        url: `${siteUrl}/courses/${course.slug}`,
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-      })),
   ];
 }

@@ -71,10 +71,9 @@ export default function LecturesPage() {
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {activeCourses.map((course) => (
-              <Link
+              <article
                 key={course.slug}
-                href={`/courses/${course.slug}`}
-                className="group rounded-2xl border border-black/5 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                className="rounded-2xl border border-black/5 bg-white p-6 shadow-sm"
               >
                 <div className="flex items-center gap-3">
                   <span aria-hidden="true" className="text-2xl">
@@ -84,7 +83,7 @@ export default function LecturesPage() {
                     {course.sessions}회차 기준
                   </span>
                 </div>
-                <h3 className="mt-4 text-xl font-bold text-[#111] group-hover:underline group-hover:underline-offset-4">
+                <h3 className="mt-4 text-xl font-bold text-[#111]">
                   {course.title}
                 </h3>
                 <p className="mt-2 leading-7 text-[#555]">{course.description}</p>
@@ -98,7 +97,15 @@ export default function LecturesPage() {
                     </span>
                   ))}
                 </div>
-              </Link>
+                {course.publicDetail && (
+                  <Link
+                    href={`/courses/${course.slug}`}
+                    className="mt-4 inline-block text-sm font-bold text-[#111] underline underline-offset-4"
+                  >
+                    과정 자세히 보기
+                  </Link>
+                )}
+              </article>
             ))}
           </div>
           <p className="mt-4 text-sm leading-6 text-[#777]">
